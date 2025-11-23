@@ -5,19 +5,11 @@ import { ClientsModule, Transport } from '@nestjs/microservices';
   imports: [
     ClientsModule.register([
       {
-        name: 'SERVICE_A',
+        name: 'USERS_SERVICE',
         transport: Transport.TCP,
         options: {
-          host: '127.0.0.1',
-          port: 4001,
-        },
-      },
-      {
-        name: 'SERVICE_B',
-        transport: Transport.TCP,
-        options: {
-          host: '127.0.0.1',
-          port: 4002,
+          host: process.env.USERS_SERVICE_HOST || '127.0.0.1',
+          port: parseInt(process.env.USERS_SERVICE_PORT || '3005', 10),
         },
       },
     ]),
